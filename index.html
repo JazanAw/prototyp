@@ -1066,7 +1066,8 @@ bar.className="ui"+(small?short?" side":" small":"");
   wrap.style.cssText="position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden";
   stage.style.cssText=`position:absolute;left:0;top:0;width:1100px;max-width:none;margin:0;transform-origin:0 0;transform:translate(${ox}px,${oy}px) scale(${S}) translate(-385px,-95px)`;
   de.style.overflow=document.body.style.overflow="hidden";document.body.style.height=Hh+"px"}
- const k=small?stage.offsetWidth/1100:stage.getBoundingClientRect().width/1100,zm=!small&&CSS.supports("zoom","1.1"); // am PC zoom statt scale: bleibt auf ganzen Bildpunkten
+ const k=small?stage.offsetWidth/1100:stage.getBoundingClientRect().width/1100,zm=!small&&CSS.supports("-webkit-app-region","none")&&"currentCSSZoom"in Element.prototype;
+ // am PC zoom statt scale: bleibt auf ganzen Bildpunkten. Nur in Chrome und Edge ab 128, denn Firefox schneidet Bilder bei zoom zu klein zu
  lay.style.transform=zm?"":`scale(${k})`;lay.style.zoom=zm?k:"";
  if(!small){const p=$("ph").getBoundingClientRect(),D=devicePixelRatio,q=v=>(Math.round(v*D)-v*D)/D;stage.style.position="relative";stage.style.left=q(p.x+scrollX)+"px";stage.style.top=q(p.y+scrollY)+"px"}
  klar()}
